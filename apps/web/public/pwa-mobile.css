@@ -1,0 +1,241 @@
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.app-topbar-inner {
+  height: 68px;
+}
+
+.mobile-navigation {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  min-height: calc(68px + env(safe-area-inset-bottom));
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(7, 11, 22, 0.94);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.mobile-navigation-item {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: #64748b;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.18s ease, background 0.18s ease;
+}
+
+.mobile-navigation-item.active {
+  background: rgba(96, 165, 250, 0.1);
+  color: #bfdbfe;
+}
+
+.pwa-install-button {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid rgba(96, 165, 250, 0.2);
+  border-radius: 12px;
+  background: rgba(59, 130, 246, 0.1);
+  color: #bfdbfe;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.pwa-install-button span {
+  display: none;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pwa-install-button:hover {
+  border-color: rgba(147, 197, 253, 0.4);
+  background: rgba(59, 130, 246, 0.2);
+}
+
+.pwa-install-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(2, 6, 23, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+.pwa-install-dialog {
+  width: 100%;
+  max-width: 440px;
+  padding: 24px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 24px;
+  background: #0c1322;
+  box-shadow: 0 30px 90px -30px rgba(0, 0, 0, 0.9);
+  color: #cbd5e1;
+}
+
+.pwa-install-heading,
+.pwa-install-title {
+  display: flex;
+  align-items: flex-start;
+}
+
+.pwa-install-heading {
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pwa-install-title {
+  align-items: center;
+  gap: 12px;
+}
+
+.pwa-install-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 16px;
+  background: rgba(59, 130, 246, 0.15);
+  color: #bfdbfe;
+}
+
+.pwa-install-title h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.pwa-install-title p {
+  margin: 4px 0 0;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.pwa-install-close {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+}
+
+.pwa-install-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.pwa-install-steps,
+.pwa-install-error {
+  margin-top: 20px;
+  padding: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.pwa-install-steps p {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+}
+
+.pwa-install-steps svg {
+  flex: 0 0 auto;
+  margin-top: 3px;
+  color: #93c5fd;
+}
+
+.pwa-install-steps strong {
+  color: #fff;
+}
+
+.pwa-install-error {
+  border-color: rgba(251, 191, 36, 0.2);
+  background: rgba(251, 191, 36, 0.1);
+  color: #fef3c7;
+}
+
+.pwa-install-note {
+  margin: 16px 0 0;
+  color: #94a3b8;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.pwa-install-dismiss {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 22px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 14px;
+  background: rgba(148, 163, 184, 0.09);
+  color: #f8fafc;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pwa-install-dismiss:hover {
+  background: rgba(148, 163, 184, 0.15);
+}
+
+@media (max-width: 1023px) {
+  .app-main {
+    padding-bottom: calc(5.75rem + env(safe-area-inset-bottom));
+  }
+}
+
+@media (min-width: 640px) {
+  .app-topbar-inner {
+    height: 84px;
+  }
+
+  .pwa-install-button {
+    width: auto;
+    padding: 0 12px;
+  }
+
+  .pwa-install-button span {
+    display: inline;
+  }
+
+  .pwa-install-backdrop {
+    align-items: center;
+  }
+
+  .pwa-install-dialog {
+    padding: 28px;
+  }
+}

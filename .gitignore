@@ -1,0 +1,15 @@
+# Dependencies and generated builds
+**/node_modules/
+**/dist/
+.vercel/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Local databases and private uploads
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+IMG-20261224-WA0079.jpg

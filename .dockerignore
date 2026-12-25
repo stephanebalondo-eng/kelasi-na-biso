@@ -1,0 +1,10 @@
+.git
+.vercel
+**/node_modules
+**/dist
+**/.env
+**/.env.*
+**/*.sqlite
+**/*.sqlite-shm
+**/*.sqlite-wal
+IMG-20261224-WA0079.jpg

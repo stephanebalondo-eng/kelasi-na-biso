@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: kelasi-na-biso-api
+    runtime: docker
+    dockerfilePath: ./server/Dockerfile
+    dockerContext: .
+    plan: starter
+    region: frankfurt
+    healthCheckPath: /api/health
+    disk:
+      name: kelasi-na-biso-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: KELASI_DATA_DIR
+        value: /var/data
+      - key: KELASI_ALLOWED_HOST
+        sync: false
+      - key: KELASI_ALLOWED_ORIGIN
+        sync: false
